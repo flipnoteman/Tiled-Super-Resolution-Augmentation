@@ -1,0 +1,11 @@
+torch
+torchvision
+kagglehub
+numpy
+pillow
+opencv-python
+scipy
+matplotlib
+lpips
+flip-evaluator
+pytorch-msssim
