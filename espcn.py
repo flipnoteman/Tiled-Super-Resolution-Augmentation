@@ -22,7 +22,6 @@ class ESPCN(nn.Module):
         )
 
     def forward(self, x):
-        # Skip connection upsamples only the colour channels; extra input channels (G-buffer) feed the network alone
         return self.net(x) + bicubic(x[:, :self.out_channels], self.scale)
 
 if __name__ == '__main__':
