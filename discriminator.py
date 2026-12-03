@@ -2,7 +2,8 @@
 
 Both detectors give one score per tile, on the same grid as the notebook's tiling
 (TILE_LR x TILE_LR at low res = TILE x TILE at high res), so they can be compared directly.
-- TileDiscriminator: small CNN trained on the low-res G-buffer (optionally + colour).
+- TileDiscriminator: small CNN trained on the low-res G-buffer (optionally + colour), one shared branch.
+- DualTileDiscriminator: separate colour and G-buffer branches, fused per tile in the score head.
 - sobel_tile_scores: mean Sobel gradient magnitude inside each tile, no training.
 """
 import numpy as np
@@ -48,6 +49,49 @@ class TileDiscriminator(nn.Module):
         f = self.features(x)
         pooled = torch.cat([F.avg_pool2d(f, self.tile), F.max_pool2d(f, self.tile)], dim=1)
         return self.head(pooled)[:, 0]
+
+
+def _branch(in_ch, w):
+    """Pixel feature extractor: two plain 3x3 convs, then dilated convs for context beyond the tile."""
+    return nn.Sequential(
+        nn.Conv2d(in_ch, w, 3, padding=1), nn.ReLU(),
+        nn.Conv2d(w, w, 3, padding=1), nn.ReLU(),
+        nn.Conv2d(w, 2 * w, 3, padding=2, dilation=2), nn.ReLU(),
+        nn.Conv2d(2 * w, 2 * w, 3, padding=4, dilation=4), nn.ReLU(),
+    )
+
+
+class DualTileDiscriminator(nn.Module):
+    """Two-branch tile discriminator: colour image + G-buffer.
+    Input (B, img_ch + gbuf_ch, H, W), colour first then G-buffer (the notebook's channel order),
+    -> one logit per tile (B, H // tile_lr, W // tile_lr).
+
+    Each modality has its own feature branch, so colour texture and G-buffer geometry
+    (edges, depth, normal) are extracted separately. Each branch is pooled per tile (mean + max),
+    the pooled tile features are concatenated, and a shared 3x3 score head over the tile grid fuses them."""
+    def __init__(self, tile_lr, img_ch=3, gbuf_ch=3, width=32, gbuf_width=None):
+        super().__init__()
+        self.tile, self.img_ch, self.gbuf_ch = tile_lr, img_ch, gbuf_ch
+        wi, wg = width, gbuf_width or width
+        self.img_features = _branch(img_ch, wi)
+        self.gbuf_features = _branch(gbuf_ch, wg)
+        fused = 4 * wi + 4 * wg   # (mean + max) x (2w channels) per branch
+        self.head = nn.Sequential(
+            nn.Conv2d(fused, 2 * wi, 3, padding=1), nn.ReLU(),
+            nn.Conv2d(2 * wi, 1, 1),
+        )
+
+    def _pool(self, f):
+        return torch.cat([F.avg_pool2d(f, self.tile), F.max_pool2d(f, self.tile)], dim=1)
+
+    def forward(self, x):
+        h, w = x.shape[-2:]
+        assert h % self.tile == 0 and w % self.tile == 0, f"tile {self.tile} doesn't divide {w}x{h}"
+        assert x.shape[1] == self.img_ch + self.gbuf_ch, \
+            f"expected {self.img_ch} colour + {self.gbuf_ch} G-buffer channels, got {x.shape[1]}"
+        img, gbuf = x[:, :self.img_ch], x[:, self.img_ch:]
+        tiles = torch.cat([self._pool(self.img_features(img)), self._pool(self.gbuf_features(gbuf))], dim=1)
+        return self.head(tiles)[:, 0]
 
 
 ###### Sobel baseline ########
@@ -125,4 +169,7 @@ if __name__ == "__main__":
     d = TileDiscriminator(in_ch=3, tile_lr=16)
     print("discriminator:", tuple(x[:, 3:].shape), "->", tuple(d(x[:, 3:]).shape),
           f"| {sum(p.numel() for p in d.parameters()):,} parameters")
+    dd = DualTileDiscriminator(tile_lr=16)
+    print("dual discriminator:", tuple(x.shape), "->", tuple(dd(x).shape),
+          f"| {sum(p.numel() for p in dd.parameters()):,} parameters")
     print("sobel:", tuple(sobel_tile_scores(luma(x[:, :3]), 16).shape))
