@@ -94,6 +94,39 @@ class DualTileDiscriminator(nn.Module):
         return self.head(tiles)[:, 0]
 
 
+class CompactTileDiscriminator(nn.Module):
+    """Small, fast tile discriminator: works at 1/4 resolution, so pixel features cost ~1/16 of the others.
+    Input (B, in_ch, H, W) -> one logit per tile (B, H // tile_lr, W // tile_lr); in_ch 3 = colour,
+    6 = colour + G-buffer (single shared branch).
+
+    Two stride-2 3x3 convs (H/4), one dilated 3x3 conv for context, then mean + max pooled per tile
+    (kernel = stride = tile_lr // 4 on the 1/4-res map), a 1x1 mix and a 3x3 head over the tile grid."""
+    def __init__(self, in_ch, tile_lr, width=16):
+        super().__init__()
+        assert tile_lr % 4 == 0, f"tile_lr {tile_lr} must be a multiple of 4 (two stride-2 convs)"
+        self.tile, self.in_ch = tile_lr, in_ch
+        w = width
+        c = w + w // 2
+        self.features = nn.Sequential(
+            nn.Conv2d(in_ch, w, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Conv2d(w, w, 3, stride=2, padding=1), nn.ReLU(),
+            nn.Conv2d(w, c, 3, padding=2, dilation=2), nn.ReLU(),
+        )
+        self.pool = tile_lr // 4
+        self.head = nn.Sequential(
+            nn.Conv2d(2 * c, w, 1), nn.ReLU(),
+            nn.Conv2d(w, 1, 3, padding=1),
+        )
+
+    def forward(self, x):
+        h, w = x.shape[-2:]
+        assert h % self.tile == 0 and w % self.tile == 0, f"tile {self.tile} doesn't divide {w}x{h}"
+        assert x.shape[1] == self.in_ch, f"expected {self.in_ch} input channels, got {x.shape[1]}"
+        f = self.features(x)
+        pooled = torch.cat([F.avg_pool2d(f, self.pool, self.pool), F.max_pool2d(f, self.pool, self.pool)], dim=1)
+        return self.head(pooled)[:, 0]
+
+
 ###### Sobel baseline ########
 _SOBEL_X = torch.tensor([[-1., 0., 1.], [-2., 0., 2.], [-1., 0., 1.]]) / 8
 _SOBEL_Y = _SOBEL_X.t()
@@ -172,4 +205,8 @@ if __name__ == "__main__":
     dd = DualTileDiscriminator(tile_lr=16)
     print("dual discriminator:", tuple(x.shape), "->", tuple(dd(x).shape),
           f"| {sum(p.numel() for p in dd.parameters()):,} parameters")
+    for ch in (3, 6):
+        cd = CompactTileDiscriminator(in_ch=ch, tile_lr=16)
+        print(f"compact discriminator ({ch} ch):", tuple(x[:, :ch].shape), "->", tuple(cd(x[:, :ch]).shape),
+              f"| {sum(p.numel() for p in cd.parameters()):,} parameters")
     print("sobel:", tuple(sobel_tile_scores(luma(x[:, :3]), 16).shape))
