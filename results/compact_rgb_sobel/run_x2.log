@@ -1,0 +1,93 @@
+
+===== 2026-12-05 18:39:00 | compact_disc_experiment.py
+device: NVIDIA GeForce RTX 2060 SUPER
+frames: {'train': 2794, 'val': 289, 'test': 289}
+labels
+  labels train: computing 2794 frames
+    500/2794 frames
+    1000/2794 frames
+    1500/2794 frames
+    2000/2794 frames
+    2500/2794 frames
+  labels val: computing 289 frames
+  labels test: computing 289 frames
+  poor tile: MSE > 0.002260 | test poor rate 0.258
+train compact_rgb (30 epochs)
+
+===== 2026-12-05 18:44:13 | compact_disc_experiment.py
+device: NVIDIA GeForce RTX 2060 SUPER
+frames: {'train': 2794, 'val': 289, 'test': 289}
+labels
+  labels train: reused checkpoints\tile_err_espcn_color_x2_blocks_train.pt (max diff 0.00e+00 on 20 frames)
+  labels val: reused checkpoints\tile_err_espcn_color_x2_blocks_val.pt (max diff 0.00e+00 on 20 frames)
+  labels test: reused checkpoints\tile_err_espcn_color_x2_blocks_test.pt (max diff 0.00e+00 on 20 frames)
+  poor tile: MSE > 0.002260 | test poor rate 0.258
+train compact_rgb (30 epochs)
+  epoch   1 | loss 0.8454 | val AUROC 0.804 AP 0.541 * | 0.1 min
+  epoch   2 | loss 0.6825 | val AUROC 0.806 AP 0.574 * | 0.9 min
+  epoch   3 | loss 0.6414 | val AUROC 0.829 AP 0.623 * | 1.0 min
+  epoch   4 | loss 0.6275 | val AUROC 0.825 AP 0.630 * | 1.1 min
+  epoch   5 | loss 0.6152 | val AUROC 0.829 AP 0.644 * | 1.5 min
+  epoch   6 | loss 0.6042 | val AUROC 0.841 AP 0.663 * | 1.6 min
+  epoch   7 | loss 0.5962 | val AUROC 0.826 AP 0.637 | 2.0 min
+  epoch   8 | loss 0.5896 | val AUROC 0.837 AP 0.660 | 2.1 min
+  epoch   9 | loss 0.5816 | val AUROC 0.842 AP 0.666 * | 2.2 min
+  epoch  10 | loss 0.5723 | val AUROC 0.846 AP 0.679 * | 2.3 min
+  epoch  11 | loss 0.5681 | val AUROC 0.843 AP 0.670 | 2.3 min
+  epoch  12 | loss 0.5642 | val AUROC 0.841 AP 0.670 | 2.6 min
+  epoch  13 | loss 0.5594 | val AUROC 0.846 AP 0.686 * | 2.8 min
+  epoch  14 | loss 0.5525 | val AUROC 0.844 AP 0.681 | 2.9 min
+  epoch  15 | loss 0.5498 | val AUROC 0.844 AP 0.686 | 3.3 min
+  epoch  16 | loss 0.5475 | val AUROC 0.847 AP 0.692 * | 3.4 min
+  epoch  17 | loss 0.5436 | val AUROC 0.849 AP 0.696 * | 3.8 min
+  epoch  18 | loss 0.5413 | val AUROC 0.846 AP 0.690 | 3.8 min
+  epoch  19 | loss 0.5397 | val AUROC 0.842 AP 0.685 | 4.2 min
+  epoch  20 | loss 0.5366 | val AUROC 0.846 AP 0.693 | 4.3 min
+  epoch  21 | loss 0.5335 | val AUROC 0.845 AP 0.692 | 4.4 min
+  epoch  22 | loss 0.5313 | val AUROC 0.846 AP 0.693 | 4.5 min
+  epoch  23 | loss 0.5300 | val AUROC 0.846 AP 0.692 | 4.6 min
+  epoch  24 | loss 0.5285 | val AUROC 0.845 AP 0.692 | 4.6 min
+  epoch  25 | loss 0.5269 | val AUROC 0.846 AP 0.694 | 4.7 min
+  epoch  26 | loss 0.5264 | val AUROC 0.844 AP 0.689 | 4.8 min
+  epoch  27 | loss 0.5253 | val AUROC 0.846 AP 0.693 | 4.9 min
+  epoch  28 | loss 0.5249 | val AUROC 0.846 AP 0.693 | 5.0 min
+  epoch  29 | loss 0.5242 | val AUROC 0.845 AP 0.693 | 5.1 min
+  epoch  30 | loss 0.5239 | val AUROC 0.846 AP 0.694 | 5.1 min
+  best val AP 0.6957 -> checkpoints\compact_rgb_sobel\compact_rgb_x2.pt
+eval (test split)
+  sobel_color  AP 0.6572 AUROC 0.8118 err@60 pooled 0.5008 (val AP 0.6217)
+  compact_rgb  AP 0.7222 AUROC 0.8567 err@60 pooled 0.5384 (val AP 0.6957)
+  bootstrap (1000 resamples)...
+  reuse check: Sobel vs tiledetect_espcn_color_x2_blocks.csv, max |diff| 3.26e-04 -> MISMATCH
+  WARNING: the labels differ from the notebook's Phase 3 run (different ESPCN weights or data)
+  -> results\compact_rgb_sobel
+latency (GPU, interleaved)
+  fp32 sobel_color  p50 0.827 p95 1.767 p99 2.673 ms
+  fp32 compact_rgb  p50 0.959 p95 1.524 p99 2.124 ms
+  fp16 sobel_color  p50 0.967 p95 1.835 p99 2.542 ms
+  fp16 compact_rgb  p50 1.475 p95 2.169 p99 3.141 ms
+done
+
+===== 2026-12-05 20:13:48 | compact_disc_experiment.py --stages eval latency
+device: NVIDIA GeForce RTX 2060 SUPER
+frames: {'train': 2794, 'val': 289, 'test': 289}
+labels
+  labels train: reused checkpoints\tile_err_espcn_color_x2_blocks_train.pt (max diff 0.00e+00 on 20 frames)
+  labels val: reused checkpoints\tile_err_espcn_color_x2_blocks_val.pt (max diff 0.00e+00 on 20 frames)
+  labels test: reused checkpoints\tile_err_espcn_color_x2_blocks_test.pt (max diff 0.00e+00 on 20 frames)
+  poor tile: MSE > 0.002260 | test poor rate 0.258
+loaded compact_rgb from checkpoints\compact_rgb_sobel\compact_rgb_x2.pt
+eval (test split)
+  sobel_color  AP 0.6572 AUROC 0.8118 err@60 pooled 0.5008 (val AP 0.6217)
+  compact_rgb  AP 0.7222 AUROC 0.8567 err@60 pooled 0.5384 (val AP 0.6957)
+  bootstrap (1000 resamples)...
+  reuse check: Sobel vs tiledetect_espcn_color_x2_blocks.csv, max |diff| 3.26e-04 -> MISMATCH
+  WARNING: the labels differ from the notebook's Phase 3 run (different ESPCN weights or data)
+  -> results\compact_rgb_sobel
+latency (GPU, interleaved)
+  timing frames: 64 evenly spaced test frames, per game {'doom': 23, 'quake': 24, 'tcor': 17}
+  fp32 sobel_color  p50 0.770 p95 1.712 p99 2.592 ms
+  fp32 compact_rgb  p50 0.898 p95 1.473 p99 2.246 ms
+  fp16 sobel_color  p50 0.982 p95 1.822 p99 2.313 ms
+  fp16 compact_rgb  p50 1.364 p95 1.923 p99 2.286 ms
+done
