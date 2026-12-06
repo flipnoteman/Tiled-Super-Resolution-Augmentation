@@ -1,0 +1,483 @@
+{
+  "scale": 2,
+  "split": "blocks",
+  "target_sr": "espcn_color",
+  "methods_run": [
+    "sobel_color",
+    "compact_rgb"
+  ],
+  "poor_frac": 0.2,
+  "poor_thresh": 0.0022603122051805258,
+  "k_per_frame": 60,
+  "tiles_per_frame": 300,
+  "tile_hr": 32,
+  "tile_lr": 16,
+  "train_frames": 2794,
+  "val_frames": 289,
+  "test_frames": 289,
+  "top_k_rule": "per frame, np.argsort(-score, kind='stable')[:60] (ties -> lower tile index)",
+  "methods": {
+    "sobel_color": {
+      "params": 0,
+      "input_channels": 3,
+      "input": "LR RGB (luma)",
+      "val_ap": 0.6217086778007295,
+      "val_auroc": 0.8021093652622968,
+      "test": {
+        "all": {
+          "frames": 289,
+          "poor_rate": 0.2577047289504037,
+          "ap": 0.6572469930970779,
+          "auroc": 0.8117794175977397,
+          "spearman": 0.7737322466342368,
+          "err_captured_at60_pooled": 0.5008022673529611,
+          "err_captured_at60_frame_mean": 0.5588497922727274,
+          "precision_at60": 0.6171280276816609,
+          "recall_at60": 0.4789419504990377,
+          "global20_err_captured": 0.49941359572558247,
+          "global20_precision": 0.6557093425605537,
+          "global20_recall": 0.5088842142953051
+        },
+        "doom": {
+          "frames": 103,
+          "poor_rate": 0.19650485436893203,
+          "ap": 0.6507135973985991,
+          "auroc": 0.8735045664899144,
+          "spearman": 0.9061225785155039,
+          "err_captured_at60_pooled": 0.5603532838670592,
+          "err_captured_at60_frame_mean": 0.664448591724962,
+          "precision_at60": 0.597411003236246,
+          "recall_at60": 0.6080368906455863,
+          "global20_err_captured": 0.497731687037056,
+          "global20_precision": 0.5825242718446602,
+          "global20_recall": 0.5928853754940712
+        },
+        "quake": {
+          "frames": 111,
+          "poor_rate": 0.40201201201201203,
+          "ap": 0.7026640303082945,
+          "auroc": 0.7747999345070681,
+          "spearman": 0.6264487401136547,
+          "err_captured_at60_pooled": 0.4171659558744194,
+          "err_captured_at60_frame_mean": 0.44470474925350584,
+          "precision_at60": 0.7393393393393394,
+          "recall_at60": 0.36781952640621496,
+          "global20_err_captured": 0.4335494392753646,
+          "global20_precision": 0.7484984984984985,
+          "global20_recall": 0.37237618585194593
+        },
+        "tcor": {
+          "frames": 75,
+          "poor_rate": 0.12817777777777778,
+          "ap": 0.7297486596997496,
+          "auroc": 0.8640088997942182,
+          "spearman": 0.7875584748415181,
+          "err_captured_at60_pooled": 0.5828364667803368,
+          "err_captured_at60_frame_mean": 0.5827621046934397,
+          "precision_at60": 0.4633333333333333,
+          "recall_at60": 0.7229542302357836,
+          "global20_err_captured": 0.5833117535257162,
+          "global20_precision": 0.4677777777777778,
+          "global20_recall": 0.7298890429958391
+        }
+      }
+    },
+    "compact_rgb": {
+      "params": 7177,
+      "input_channels": 3,
+      "input": "LR RGB",
+      "val_ap": 0.6957467927646489,
+      "val_auroc": 0.849029147580966,
+      "test": {
+        "all": {
+          "frames": 289,
+          "poor_rate": 0.2577047289504037,
+          "ap": 0.7221591941069596,
+          "auroc": 0.8566899497977872,
+          "spearman": 0.6801531161612722,
+          "err_captured_at60_pooled": 0.5384064227942816,
+          "err_captured_at60_frame_mean": 0.6124489718147835,
+          "precision_at60": 0.6529411764705882,
+          "recall_at60": 0.5067358904354832,
+          "global20_err_captured": 0.534457352287232,
+          "global20_precision": 0.7115916955017301,
+          "global20_recall": 0.552253502215459
+        },
+        "doom": {
+          "frames": 103,
+          "poor_rate": 0.19650485436893203,
+          "ap": 0.6787154632911065,
+          "auroc": 0.8704350025673339,
+          "spearman": 0.861904070775554,
+          "err_captured_at60_pooled": 0.5765120765486947,
+          "err_captured_at60_frame_mean": 0.6896317288586281,
+          "precision_at60": 0.6014563106796117,
+          "recall_at60": 0.6121541501976284,
+          "global20_err_captured": 0.5165904439570833,
+          "global20_precision": 0.594822006472492,
+          "global20_recall": 0.6054018445322793
+        },
+        "quake": {
+          "frames": 111,
+          "poor_rate": 0.40201201201201203,
+          "ap": 0.7498513666234825,
+          "auroc": 0.794548749899142,
+          "spearman": 0.6353525678411287,
+          "err_captured_at60_pooled": 0.43409214745971264,
+          "err_captured_at60_frame_mean": 0.48821088209010716,
+          "precision_at60": 0.8156156156156156,
+          "recall_at60": 0.4057667886755808,
+          "global20_err_captured": 0.4704606436500756,
+          "global20_precision": 0.8258258258258259,
+          "global20_recall": 0.4108463434675431
+        },
+        "tcor": {
+          "frames": 75,
+          "poor_rate": 0.12817777777777778,
+          "ap": 0.762174297110329,
+          "auroc": 0.9036418885457935,
+          "spearman": 0.6354726326976611,
+          "err_captured_at60_pooled": 0.6910710028458755,
+          "err_captured_at60_frame_mean": 0.690323691600425,
+          "precision_at60": 0.48288888888888887,
+          "recall_at60": 0.7534674063800277,
+          "global20_err_captured": 0.686961605228375,
+          "global20_precision": 0.482,
+          "global20_recall": 0.7520804438280166
+        }
+      }
+    }
+  },
+  "latency": {
+    "meta": {
+      "gpu": "NVIDIA GeForce RTX 2060 SUPER",
+      "torch": "2.15.0+cu132",
+      "cudnn_benchmark": true,
+      "tf32_conv": true,
+      "includes": "scoring + top-60 tile indices; excludes SR, rendering and host-device transfers",
+      "input": "1x3x240x320 float32 on device",
+      "interleaved": true,
+      "order": "rotating",
+      "warmup_rounds": 50,
+      "timed_frames": 1000,
+      "methods_interleaved": [
+        "sobel_color",
+        "compact_rgb"
+      ],
+      "frame_pool": "64 test frames evenly spaced over the test split, cycled (round r -> r mod 64)",
+      "frame_pool_per_game": {
+        "doom": 23,
+        "quake": 24,
+        "tcor": 17
+      },
+      "frame_pool_ids": [
+        [
+          "doom",
+          1125
+        ],
+        [
+          "doom",
+          1130
+        ],
+        [
+          "doom",
+          1134
+        ],
+        [
+          "doom",
+          1139
+        ],
+        [
+          "doom",
+          1143
+        ],
+        [
+          "doom",
+          1148
+        ],
+        [
+          "doom",
+          1152
+        ],
+        [
+          "doom",
+          1157
+        ],
+        [
+          "doom",
+          1162
+        ],
+        [
+          "doom",
+          1166
+        ],
+        [
+          "doom",
+          1171
+        ],
+        [
+          "doom",
+          1175
+        ],
+        [
+          "doom",
+          1180
+        ],
+        [
+          "doom",
+          1184
+        ],
+        [
+          "doom",
+          1189
+        ],
+        [
+          "doom",
+          1194
+        ],
+        [
+          "doom",
+          1198
+        ],
+        [
+          "doom",
+          1203
+        ],
+        [
+          "doom",
+          1207
+        ],
+        [
+          "doom",
+          1212
+        ],
+        [
+          "doom",
+          1216
+        ],
+        [
+          "doom",
+          1221
+        ],
+        [
+          "doom",
+          1226
+        ],
+        [
+          "quake",
+          1206
+        ],
+        [
+          "quake",
+          1211
+        ],
+        [
+          "quake",
+          1215
+        ],
+        [
+          "quake",
+          1220
+        ],
+        [
+          "quake",
+          1224
+        ],
+        [
+          "quake",
+          1229
+        ],
+        [
+          "quake",
+          1234
+        ],
+        [
+          "quake",
+          1238
+        ],
+        [
+          "quake",
+          1243
+        ],
+        [
+          "quake",
+          1247
+        ],
+        [
+          "quake",
+          1252
+        ],
+        [
+          "quake",
+          1256
+        ],
+        [
+          "quake",
+          1261
+        ],
+        [
+          "quake",
+          1266
+        ],
+        [
+          "quake",
+          1270
+        ],
+        [
+          "quake",
+          1275
+        ],
+        [
+          "quake",
+          1279
+        ],
+        [
+          "quake",
+          1284
+        ],
+        [
+          "quake",
+          1288
+        ],
+        [
+          "quake",
+          1293
+        ],
+        [
+          "quake",
+          1298
+        ],
+        [
+          "quake",
+          1302
+        ],
+        [
+          "quake",
+          1307
+        ],
+        [
+          "quake",
+          1311
+        ],
+        [
+          "tcor",
+          878
+        ],
+        [
+          "tcor",
+          882
+        ],
+        [
+          "tcor",
+          887
+        ],
+        [
+          "tcor",
+          892
+        ],
+        [
+          "tcor",
+          896
+        ],
+        [
+          "tcor",
+          901
+        ],
+        [
+          "tcor",
+          905
+        ],
+        [
+          "tcor",
+          910
+        ],
+        [
+          "tcor",
+          914
+        ],
+        [
+          "tcor",
+          919
+        ],
+        [
+          "tcor",
+          924
+        ],
+        [
+          "tcor",
+          928
+        ],
+        [
+          "tcor",
+          933
+        ],
+        [
+          "tcor",
+          937
+        ],
+        [
+          "tcor",
+          942
+        ],
+        [
+          "tcor",
+          946
+        ],
+        [
+          "tcor",
+          951
+        ]
+      ]
+    },
+    "rows": [
+      {
+        "device": "cuda",
+        "precision": "fp32",
+        "method": "sobel_color",
+        "frames": 1000,
+        "mean_ms": 0.9020781000690477,
+        "p50_ms": 0.769899999795598,
+        "p95_ms": 1.7116499973781172,
+        "p99_ms": 2.591621002466126,
+        "max_ms": 4.914799999824027,
+        "std_ms": 0.422991119926879
+      },
+      {
+        "device": "cuda",
+        "precision": "fp32",
+        "method": "compact_rgb",
+        "frames": 1000,
+        "mean_ms": 0.9562816000361636,
+        "p50_ms": 0.8984999985841569,
+        "p95_ms": 1.472534999265917,
+        "p99_ms": 2.2462539970001667,
+        "max_ms": 5.109300000185613,
+        "std_ms": 0.3381916348884428
+      },
+      {
+        "device": "cuda",
+        "precision": "fp16",
+        "method": "sobel_color",
+        "frames": 1000,
+        "mean_ms": 1.0719524999985879,
+        "p50_ms": 0.9815499997785082,
+        "p95_ms": 1.8218349998278425,
+        "p99_ms": 2.312867998989531,
+        "max_ms": 2.9303000010258984,
+        "std_ms": 0.36936976065865007
+      },
+      {
+        "device": "cuda",
+        "precision": "fp16",
+        "method": "compact_rgb",
+        "frames": 1000,
+        "mean_ms": 1.3846070000399777,
+        "p50_ms": 1.3641999994433718,
+        "p95_ms": 1.9231250003940654,
+        "p99_ms": 2.2864290012512356,
+        "max_ms": 3.1229999985953327,
+        "std_ms": 0.3014004821384204
+      }
+    ]
+  }
+}

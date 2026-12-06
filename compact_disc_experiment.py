@@ -284,11 +284,18 @@ def load_large():
     return {"large_rgb": lr_.eval(), "large_dual": ld.eval()}
 
 
+def compact_checkpoint(name):
+    path = COMPACT_SRC / f"{name}_{TARGET_SR}_x{SCALE}.pt"
+    # The upstream RGB-only run used the shorter filename.
+    legacy = COMPACT_SRC / f"{name}_x{SCALE}.pt"
+    return legacy if name == "compact_rgb" and not path.is_file() and legacy.is_file() else path
+
+
 def load_compact():
     out = {}
     for name in COMPACT:
         m = disc.CompactTileDiscriminator(in_ch=COMPACT[name], tile_lr=TILE_LR).to(device)
-        m.load_state_dict(torch.load(COMPACT_SRC / f"{name}_{TARGET_SR}_x{SCALE}.pt", weights_only=True), strict=True)
+        m.load_state_dict(torch.load(compact_checkpoint(name), map_location=device, weights_only=True), strict=True)
         out[name] = m.eval()
     return out
 
@@ -505,7 +512,7 @@ def main(stages, epochs, verify_labels, lat_frames, lat_warmup, n_boot, bench="d
             info = {"method": name, "params": n_params(models[name]) if name in models else 0,
                     "input_channels": fns[name][1], "val_ap": vdm["ap"], "val_auroc": vdm["auroc"], "test": m}
             if name in COMPACT:
-                info["checkpoint"] = str(COMPACT_SRC / f"{name}_{TARGET_SR}_x{SCALE}.pt")
+                info["checkpoint"] = str(compact_checkpoint(name))
                 # Training history of THESE weights: RES_DIR only if they were trained into CKPT_DIR; for
                 # --compact-ckpt-dir only the matching results dir (RES_DIR may hold another run's history).
                 hp = (RES_DIR if COMPACT_SRC == CKPT_DIR else Path("results") / COMPACT_SRC.name) / f"history_{name}.json"

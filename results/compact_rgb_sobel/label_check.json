@@ -1,0 +1,20 @@
+{
+  "train": {
+    "cache": "checkpoints\\tile_err_espcn_color_x2_blocks_train.pt",
+    "frames_checked": 20,
+    "max_abs_diff": 0.0,
+    "reused": true
+  },
+  "val": {
+    "cache": "checkpoints\\tile_err_espcn_color_x2_blocks_val.pt",
+    "frames_checked": 20,
+    "max_abs_diff": 0.0,
+    "reused": true
+  },
+  "test": {
+    "cache": "checkpoints\\tile_err_espcn_color_x2_blocks_test.pt",
+    "frames_checked": 20,
+    "max_abs_diff": 0.0,
+    "reused": true
+  }
+}

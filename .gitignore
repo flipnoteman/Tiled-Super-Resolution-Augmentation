@@ -17,3 +17,6 @@ venv/
 /results/paper_espcn/
 /results/figures/
 /results/**/*.log
+/hs_err_pid*.log
+/lr_vs_hr*.png
+/tile_maps_*.png
