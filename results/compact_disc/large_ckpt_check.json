@@ -1,0 +1,32 @@
+{
+ "large_rgb": {
+  "notebook_name": "disc_color",
+  "abs_diff_vs_notebook_csv": {
+   "auroc": 0.0,
+   "ap": 0.0,
+   "spearman": 0.0,
+   "err_captured": 0.0
+  },
+  "match": true
+ },
+ "large_dual": {
+  "notebook_name": "disc_dual",
+  "abs_diff_vs_notebook_csv": {
+   "auroc": 0.0,
+   "ap": 0.0,
+   "spearman": 0.0,
+   "err_captured": 0.0
+  },
+  "match": true
+ },
+ "sobel_color": {
+  "notebook_name": "sobel_color",
+  "abs_diff_vs_notebook_csv": {
+   "auroc": 0.0,
+   "ap": 0.0,
+   "spearman": 0.0,
+   "err_captured": 0.0
+  },
+  "match": true
+ }
+}

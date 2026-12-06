@@ -1,0 +1,70 @@
+{
+ "method": "large_dual",
+ "params": 278721,
+ "input_channels": 6,
+ "val_ap": 0.7436425842874401,
+ "val_auroc": 0.8606243169379145,
+ "test": {
+  "all": {
+   "frames": 289,
+   "poor_rate": 0.2577047289504037,
+   "auroc": 0.8632914416824485,
+   "ap": 0.7546199294254102,
+   "spearman": 0.7278841037646143,
+   "global20_precision": 0.741522491349481,
+   "global20_recall": 0.5754822539497829,
+   "global20_err_captured": 0.5321576175561809,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.532700520232306,
+   "err_captured_at60_frame_mean": 0.6145995534053574,
+   "precision_at60": 0.6805074971164936,
+   "recall_at60": 0.5281296155395426
+  },
+  "doom": {
+   "frames": 103,
+   "poor_rate": 0.19650485436893203,
+   "auroc": 0.8665605532068537,
+   "ap": 0.6946418426271764,
+   "spearman": 0.802795032511679,
+   "global20_precision": 0.5889967637540453,
+   "global20_recall": 0.5994729907773386,
+   "global20_err_captured": 0.4875058996118631,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.5433724727907301,
+   "err_captured_at60_frame_mean": 0.6627082655493985,
+   "precision_at60": 0.6016181229773463,
+   "recall_at60": 0.6123188405797102
+  },
+  "quake": {
+   "frames": 111,
+   "poor_rate": 0.402042042042042,
+   "auroc": 0.8074981442097845,
+   "ap": 0.7852158553512684,
+   "spearman": 0.6500557366299713,
+   "global20_precision": 0.872072072072072,
+   "global20_recall": 0.43382133253659994,
+   "global20_err_captured": 0.45122780244613075,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.42532780289567046,
+   "err_captured_at60_frame_mean": 0.49217148583011266,
+   "precision_at60": 0.8567567567567568,
+   "recall_at60": 0.4262025694651927
+  },
+  "tcor": {
+   "frames": 75,
+   "poor_rate": 0.12813333333333332,
+   "auroc": 0.9283201773907901,
+   "ap": 0.8185727137325334,
+   "spearman": 0.6835981161004808,
+   "global20_precision": 0.5295555555555556,
+   "global20_recall": 0.8265695456122095,
+   "global20_err_captured": 0.7188696692263781,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.7295856553282626,
+   "err_captured_at60_frame_mean": 0.7297237954055699,
+   "precision_at60": 0.528,
+   "recall_at60": 0.8241415192507804
+  }
+ },
+ "checkpoint": "checkpoints\\disc_espcn_color_x2.pt"
+}

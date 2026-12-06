@@ -1,0 +1,14 @@
+{
+ "sr_checkpoint": "checkpoints\\espcn_color_x2.pt",
+ "val": {
+  "frames": 289,
+  "max_abs_diff": 0.0,
+  "max_rel_diff": 0.0
+ },
+ "test": {
+  "frames": 289,
+  "max_abs_diff": 0.0,
+  "max_rel_diff": 0.0
+ },
+ "poor_thresh": 0.002260347828269005
+}

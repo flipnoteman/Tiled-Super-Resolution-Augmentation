@@ -1,2 +1,19 @@
+# Local tooling and Python caches
 .idea/
-__pycache__
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Downloaded/processed data and locally trained weights
+/data/
+/checkpoints/
+
+# Local reruns, exploratory results, and generated figures
+/results/compact_rgb_sobel/
+/results/compact_disc_full/
+/results/paper_espcn/
+/results/figures/
+/results/**/*.log

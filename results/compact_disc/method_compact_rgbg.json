@@ -1,0 +1,72 @@
+{
+ "method": "compact_rgbg",
+ "params": 7609,
+ "input_channels": 6,
+ "val_ap": 0.6730350980943235,
+ "val_auroc": 0.8389742605499433,
+ "test": {
+  "all": {
+   "frames": 289,
+   "poor_rate": 0.2577047289504037,
+   "auroc": 0.8375984310362602,
+   "ap": 0.6930565406756887,
+   "spearman": 0.6866199497814017,
+   "global20_precision": 0.6929065743944637,
+   "global20_recall": 0.5377523161616614,
+   "global20_err_captured": 0.5453053369201982,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.5204398636116117,
+   "err_captured_at60_frame_mean": 0.5788536031433927,
+   "precision_at60": 0.6217993079584775,
+   "recall_at60": 0.48256724701248715
+  },
+  "doom": {
+   "frames": 103,
+   "poor_rate": 0.19650485436893203,
+   "auroc": 0.8152455627258357,
+   "ap": 0.6087774960640555,
+   "spearman": 0.7837295816307507,
+   "global20_precision": 0.5286407766990291,
+   "global20_recall": 0.5380434782608695,
+   "global20_err_captured": 0.4700504436535025,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.4825293477731309,
+   "err_captured_at60_frame_mean": 0.5952164876686628,
+   "precision_at60": 0.5271844660194175,
+   "recall_at60": 0.5365612648221344
+  },
+  "quake": {
+   "frames": 111,
+   "poor_rate": 0.402042042042042,
+   "auroc": 0.801376838639761,
+   "ap": 0.7437316945436976,
+   "spearman": 0.6588584113427581,
+   "global20_precision": 0.8168168168168168,
+   "global20_recall": 0.4063340304750523,
+   "global20_err_captured": 0.48416952124703483,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.4618701555781695,
+   "err_captured_at60_frame_mean": 0.4899780765026941,
+   "precision_at60": 0.8003003003003003,
+   "recall_at60": 0.3981177173588288
+  },
+  "tcor": {
+   "frames": 75,
+   "poor_rate": 0.12813333333333332,
+   "auroc": 0.8964759253474414,
+   "ap": 0.7523389210938961,
+   "spearman": 0.7036383365379444,
+   "global20_precision": 0.48777777777777775,
+   "global20_recall": 0.7613596947624003,
+   "global20_err_captured": 0.6853536274478788,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.6887136648999064,
+   "err_captured_at60_frame_mean": 0.687917687823589,
+   "precision_at60": 0.4875555555555556,
+   "recall_at60": 0.7610128338536247
+  }
+ },
+ "best_epoch": 24,
+ "train_minutes": 4.529929939905802,
+ "checkpoint": "checkpoints\\compact_disc\\compact_rgbg_espcn_color_x2.pt"
+}

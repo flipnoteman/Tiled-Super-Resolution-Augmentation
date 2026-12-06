@@ -1,0 +1,70 @@
+{
+ "method": "large_rgb",
+ "params": 275041,
+ "input_channels": 3,
+ "val_ap": 0.7588497579797162,
+ "val_auroc": 0.8758975101727429,
+ "test": {
+  "all": {
+   "frames": 289,
+   "poor_rate": 0.2577047289504037,
+   "auroc": 0.8636674725618876,
+   "ap": 0.7601817357004745,
+   "spearman": 0.6551123582390213,
+   "global20_precision": 0.7566320645905421,
+   "global20_recall": 0.587208521684644,
+   "global20_err_captured": 0.5818726411945844,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.5734196856378726,
+   "err_captured_at60_frame_mean": 0.6531966654482753,
+   "precision_at60": 0.701441753171857,
+   "recall_at60": 0.5443763147294455
+  },
+  "doom": {
+   "frames": 103,
+   "poor_rate": 0.19650485436893203,
+   "auroc": 0.8658906312319403,
+   "ap": 0.7014932298783993,
+   "spearman": 0.718239441534441,
+   "global20_precision": 0.6110032362459547,
+   "global20_recall": 0.621870882740448,
+   "global20_err_captured": 0.518353548829977,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.5842302522365765,
+   "err_captured_at60_frame_mean": 0.6714041934670923,
+   "precision_at60": 0.6255663430420711,
+   "recall_at60": 0.6366930171277997
+  },
+  "quake": {
+   "frames": 111,
+   "poor_rate": 0.402042042042042,
+   "auroc": 0.7930032923921124,
+   "ap": 0.7704013543493639,
+   "spearman": 0.5859278892806774,
+   "global20_precision": 0.8558558558558559,
+   "global20_recall": 0.4257544069315805,
+   "global20_err_captured": 0.4483369957287028,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.41452028029478327,
+   "err_captured_at60_frame_mean": 0.48869506102705407,
+   "precision_at60": 0.8445945945945946,
+   "recall_at60": 0.4201523752614281
+  },
+  "tcor": {
+   "frames": 75,
+   "poor_rate": 0.12813333333333332,
+   "auroc": 0.9718908106542756,
+   "ap": 0.9007818097806702,
+   "spearman": 0.693635579283977,
+   "global20_precision": 0.5942222222222222,
+   "global20_recall": 0.9275060700659036,
+   "global20_err_captured": 0.870384954840188,
+   "k_per_frame": 60,
+   "err_captured_at60_pooled": 0.8717234533367347,
+   "err_captured_at60_frame_mean": 0.8716540348458404,
+   "precision_at60": 0.5937777777777777,
+   "recall_at60": 0.9268123482483525
+  }
+ },
+ "checkpoint": "checkpoints\\disc_color_espcn_color_x2.pt"
+}
